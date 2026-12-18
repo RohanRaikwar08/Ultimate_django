@@ -27,7 +27,13 @@ class BaseDAO(ABC):
 
     def delete(self, pk):
         obj = self.get(pk)
-        obj.delete()
+
+        if obj:
+            obj.delete()
+            return True
+        else:
+            print("Record not found with ID:", pk)
+            return False
 
     def search(self, params):
         page_no = int(params.get("page_no", 1))
