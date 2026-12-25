@@ -18,6 +18,10 @@ class ForgetPasswordCtl(BaseCtl):
         if DataValidator.is_null(self.form.get('login_id', '')):
             input_error['login_id'] = 'Login ID is required'
             input_error['error'] = True
+        elif not (DataValidator.is_email(request.POST.get("loginId", ''))):
+            input_error['login_id'] = 'login ID must have @gmail.com'
+            input_error['error'] = True
+
         return input_error['error']
 
     def display(self, request, params={}):

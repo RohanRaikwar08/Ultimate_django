@@ -100,18 +100,38 @@ class FacultyCtl(BaseCtl):
         if (DataValidator.is_null(request.POST.get("firstName", ''))):
             input_error['first_name'] = 'First Name is required'
             input_error['error'] = True
+        elif not DataValidator.is_alphabet(request.POST.get('firstName', '')):
+            input_error['first_name'] = 'First Name should be in alphabet'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("lastName", ''))):
             input_error['last_name'] = 'Last Name is required'
             input_error['error'] = True
+        elif not DataValidator.is_alphabet(request.POST.get('lastName', '')):
+            input_error['last_name'] = 'Last Name should be in alphabet'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("email", ''))):
             input_error['email'] = 'Email ID is required'
             input_error['error'] = True
+        elif not DataValidator.is_email(request.POST.get('email', '')):
+            input_error['email'] = 'Email must have @gmail.com'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("password", ''))):
             input_error['password'] = 'Password is required'
             input_error['error'] = True
+        elif not DataValidator.is_password(request.POST.get('password', '')):
+            input_error['password'] = 'Password must be 8+ characters with a letter, number, and symbol'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("dob", ''))):
             input_error['dob'] = 'DOB is required'
             input_error['error'] = True
+        elif not DataValidator.is_dob(request.POST.get('dob', '')):
+            input_error['dob'] = 'Age Above 18 is Required'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("address", ''))):
             input_error['address'] = 'Address is required'
             input_error['error'] = True

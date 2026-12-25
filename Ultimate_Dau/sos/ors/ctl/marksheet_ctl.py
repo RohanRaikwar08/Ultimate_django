@@ -31,14 +31,29 @@ class MarksheetCtl(BaseCtl):
         if (DataValidator.is_null(request.POST.get("roll_no", ''))):
             input_error['roll_no'] = 'Roll_No is required'
             input_error['error'] = True
+        elif not DataValidator.is_roll(request.POST.get('roll_no', '')):
+            input_error['roll_no'] = 'rollNumber should be in number only'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("physics", ''))):
             input_error['physics'] = 'Physics is required'
             input_error['error'] = True
+        elif not DataValidator.is_check(request.POST.get('physics', '')):
+            input_error['physics'] = 'marks should be in 0 to 100'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("chemistry", ''))):
             input_error['chemistry'] = 'Chemistry is required'
             input_error['error'] = True
+        elif not DataValidator.is_check(request.POST.get('chemistry', '')):
+            input_error['chemistry'] = 'marks should be in 0 to 100'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("maths", ''))):
             input_error['maths'] = 'Maths is required'
+            input_error['error'] = True
+        elif not DataValidator.is_check(request.POST.get('maths', '')):
+            input_error['maths'] = 'marks should be in 0 to 100'
             input_error['error'] = True
         return input_error['error']
 

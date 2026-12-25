@@ -39,6 +39,10 @@ class CollageCtl(BaseCtl):
         if (DataValidator.is_null(request.POST.get("name", ''))):
             input_error['name'] = 'Collage Name is required'
             input_error['error'] = True
+        elif not DataValidator.is_alphabet(request.POST.get('name', '')):
+            input_error['name'] = 'Name should be in alphabet'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("address", ''))):
             input_error['address'] = 'Address is required'
             input_error['error'] = True
@@ -51,6 +55,10 @@ class CollageCtl(BaseCtl):
         if (DataValidator.is_null(request.POST.get("phone_number", ''))):
             input_error['phone_number'] = 'Phone_number is required'
             input_error['error'] = True
+        elif not DataValidator.is_phone(request.POST.get('phoneNumber', '')):
+            input_error['phone_number'] = 'Enter the valid Phone Number'
+            input_error['error'] = True
+
         return input_error['error']
 
     def display(self, request, params={}):

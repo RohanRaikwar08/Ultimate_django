@@ -23,6 +23,7 @@ from .ctl.forgetpassword_ctl import ForgetPasswordCtl
 from .ctl.change_password_ctl import ChangePasswordCtl
 from .ctl.online_shopping_ctl import Online_ShoppingCtl
 from .ctl.online_shopping_list_ctl import Online_Shopping_List_Ctl as Online_ShoppingListCtl
+from .ctl.my_profile_ctl import MyProfileCtl
 from .utility.html_utility import HtmlUtility
 
 
@@ -36,10 +37,9 @@ def user_logout(request):
 
 
 def action(request, page, operation='', id=0):
-    ctl_name = page + "Ctl()"
+    ctl_name = page[0].upper() + page[1:] + "Ctl()"
     ctl_obj = eval(ctl_name)
     return ctl_obj.execute(request, params={'operation': operation, 'id': id})
-
 
 def test_html_utility(request):
     gender_list = ["Male", "Female"]

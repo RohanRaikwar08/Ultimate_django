@@ -18,8 +18,15 @@ class LoginCtl(BaseCtl):
         if (DataValidator.is_null(request.POST.get("loginId", ''))):
             input_error['login_id'] = 'Login ID is required'
             input_error['error'] = True
+        elif not (DataValidator.is_email(request.POST.get("loginId", ''))):
+            input_error['login_id'] = 'login ID must have @gmail.com'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("password", ''))):
             input_error['password'] = 'Password is required'
+            input_error['error'] = True
+        elif not (DataValidator.is_password(request.POST.get("password", ''))):
+            input_error['password'] = 'Password must be 8+ characters with a letter, number, and symbol'
             input_error['error'] = True
 
         return input_error['error']
@@ -29,13 +36,16 @@ class LoginCtl(BaseCtl):
 
     def submit(self, request, params={}):
 
-        user_data = self.get_service().authenticate(self.form['login_id'], self.form['password'])
+        user = self.get_service().authenticate(self.form['login_id'], self.form['password'])
 
-        if user_data:
-            request.session['first_name'] = user_data.first_name
-            request.session['id'] = user_data.id
+        if user:
+            request.session['id'] = user.id
+            request.session['first_name'] = user.first_name
+            request.session['user'] = user.to_json()
 
             return redirect('/ors/Welcome/')
+
+
         else:
             self.form['message'] = 'Login ID & Password Invalid'
             self.form['error'] = True

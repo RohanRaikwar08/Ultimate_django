@@ -67,12 +67,12 @@
                                 <th>DOB</th>
                                 <th>Mobile Number</th>
                                 <th>Email</th>
-                                <th>College</th>
+                                <th>Collage</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <body>
 
                             {% for l in form.list %}
                             <tr>
@@ -91,7 +91,7 @@
 
                                 <td>{{ l.email }}</td>
 
-                                <td>{{ l.college_name }}</td>
+                                <td>{{ l.collage_name }}</td>
 
                                 <td class="text-nowrap">
 
@@ -111,7 +111,7 @@
                             </tr>
                             {% endfor %}
 
-                        </tbody>
+                        </body>
 
                     </table>
 
