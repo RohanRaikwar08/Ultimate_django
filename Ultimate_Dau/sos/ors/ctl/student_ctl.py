@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 
 from .base_ctl import BaseCtl
 from ..models import Student
-from ..service.collage_service import CollageService
+from ..service.college_service import collegeService
 from ..service.student_service import StudentService
 from ..utility.data_validator import DataValidator
 from ..utility.html_utility import HtmlUtility
@@ -11,13 +11,13 @@ from ..utility.html_utility import HtmlUtility
 class StudentCtl(BaseCtl):
 
     def preload(self, request):
-        collage_list = CollageService().search({})
-        self.form['preload_list'] = collage_list
+        college_list = collegeService().search({})
+        self.form['preload_list'] = college_list
 
-        self.preload_data["collage_select"] = HtmlUtility.get_list_from_beans(
-            "collageId",
-            self.form.get("collage_id"),
-            collage_list
+        self.preload_data["college_select"] = HtmlUtility.get_list_from_beans(
+            "collegeId",
+            self.form.get("college_id"),
+            college_list
         )
 
         return self.preload_data
@@ -29,7 +29,7 @@ class StudentCtl(BaseCtl):
         self.form['email'] = request.POST.get('email')
         self.form['dob'] = request.POST.get('dob')
         self.form['mobile_number'] = request.POST.get('mobile_number')
-        self.form['collage_id'] = int(request.POST.get('collageId', 0))
+        self.form['college_id'] = int(request.POST.get('collegeId', 0))
 
     def form_to_model(self, obj):
         obj.id = self.form['id']
@@ -38,8 +38,8 @@ class StudentCtl(BaseCtl):
         obj.email = self.form['email']
         obj.dob = self.form['dob']
         obj.mobile_number = self.form['mobile_number']
-        obj.collage_id = int(self.form['collage_id'])
-        obj.collage_name = CollageService().get(self.form['collage_id']).name
+        obj.college_id = int(self.form['college_id'])
+        obj.college_name = collegeService().get(self.form['college_id']).name
         return obj
 
     def model_to_form(self, obj):
@@ -49,8 +49,8 @@ class StudentCtl(BaseCtl):
         self.form['email'] = obj.email
         self.form['dob'] = obj.dob.strftime('%Y-%m-%d')
         self.form['mobile_number'] = obj.mobile_number
-        self.form['collage_id'] = obj.collage_id
-        self.form['collage_name'] = obj.collage_name
+        self.form['college_id'] = obj.college_id
+        self.form['college_name'] = obj.college_name
 
     def input_validation(self, request):
         input_error = self.form['input_error']
@@ -92,8 +92,8 @@ class StudentCtl(BaseCtl):
             input_error['mobile_number'] = 'Enter the valid Mobile Number'
             input_error['error'] = True
 
-        if (DataValidator.is_null(self.form['collage_id']) or request.POST.get("collageId") == "0"):
-            input_error['collage_id'] = 'Collage is required'
+        if (DataValidator.is_null(self.form['college_id']) or request.POST.get("collegeId") == "0"):
+            input_error['college_id'] = 'college is required'
             input_error['error'] = True
         return input_error['error']
 

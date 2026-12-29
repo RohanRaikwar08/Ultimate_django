@@ -235,13 +235,26 @@
                                     Role
                                 </label>
 
+                                {% if request.session.user.role_name|lower == 'admin' %}
+
+                                <!-- Admin can change Role -->
                                 {{ preload_data.role_select|safe }}
 
                                 {% if form.input_error.role_id %}
-
                                 <div class="text-danger small">
                                     {{ form.input_error.role_id }}
                                 </div>
+                                {% endif %}
+
+                                {% else %}
+
+                                <!-- Other users can only view Role -->
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        value="{{ request.session.user.role_name }}"
+                                        readonly
+                                >
 
                                 {% endif %}
 

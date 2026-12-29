@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORS Portal - My Profile</title>
+</head>
+
+<body>
+
+{% include "header.html" %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-10 col-lg-8">
+
+            <div class="card shadow-lg border-0">
+
+                <!-- Card Header -->
+
+                <div class="card-header bg-primary text-white text-center py-3">
+
+                    <h2 class="mb-0 fw-bold">
+                        My Profile
+                    </h2>
+
+                    <small>View and Update Your Personal Details</small>
+
+                </div>
+
+
+                <!-- Card Body -->
+
+                <div class="card-body p-4">
+
+                    <!-- Success / Error Message -->
+
+                    {% if form.message %}
+
+                    {% if form.error %}
+
+                    <div class="alert alert-danger text-center">
+                        {{ form.message }}
+                    </div>
+
+                    {% else %}
+
+                    <div class="alert alert-success text-center">
+                        {{ form.message }}
+                    </div>
+
+                    {% endif %}
+
+                    {% endif %}
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="id"
+                               value="{{ form.id }}">
+
+
+                        <div class="row g-3">
+
+
+                            <!-- First Name -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    First Name
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input
+                                        type="text"
+                                        name="firstName"
+                                        class="form-control {% if form.input_error.first_name %}is-invalid{% endif %}"
+                                        placeholder="Enter First Name"
+                                        value="{{ form.first_name }}"
+                                >
+
+                                {% if form.input_error.first_name %}
+
+                                <div class="invalid-feedback">
+                                    {{ form.input_error.first_name }}
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Last Name -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Last Name
+                                </label>
+
+                                <input
+                                        type="text"
+                                        name="lastName"
+                                        class="form-control {% if form.input_error.last_name %}is-invalid{% endif %}"
+                                        placeholder="Enter Last Name"
+                                        value="{{ form.last_name }}"
+                                >
+
+                                {% if form.input_error.last_name %}
+
+                                <div class="invalid-feedback">
+                                    {{ form.input_error.last_name }}
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Login ID -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Login ID
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input
+                                        type="text"
+                                        name="loginId"
+                                        class="form-control {% if form.input_error.login_id %}is-invalid{% endif %}"
+                                        placeholder="Enter Login ID"
+                                        value="{{ form.login_id }}"
+                                        readonly
+                                >
+
+                                {% if form.input_error.login_id %}
+
+                                <div class="invalid-feedback">
+                                    {{ form.input_error.login_id }}
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- DOB -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    DOB
+                                </label>
+
+                                <input
+                                        type="date"
+                                        name="dob"
+                                        class="form-control {% if form.input_error.dob %}is-invalid{% endif %}"
+                                        value="{{ form.dob }}"
+                                >
+
+                                {% if form.input_error.dob %}
+
+                                <div class="invalid-feedback">
+                                    {{ form.input_error.dob }}
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Address -->
+
+                            <div class="col-12">
+
+                                <label class="form-label fw-semibold">
+                                    Address
+                                </label>
+
+                                <input
+                                        type="text"
+                                        name="address"
+                                        class="form-control {% if form.input_error.address %}is-invalid{% endif %}"
+                                        placeholder="Enter Address"
+                                        value="{{ form.address }}"
+                                >
+
+                                {% if form.input_error.address %}
+
+                                <div class="invalid-feedback">
+                                    {{ form.input_error.address }}
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Gender -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Gender
+                                </label>
+
+                                {{ preload_data.gender_select|safe }}
+
+                                {% if form.input_error.gender %}
+
+                                <div class="text-danger small">
+                                    {{ form.input_error.gender }}
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Role -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Role
+                                </label>
+
+                                {% if request.session.user.role_name|lower == 'admin' %}
+
+                                <!-- Admin can change Role -->
+                                {{ preload_data.role_select|safe }}
+
+                                {% if form.input_error.role_id %}
+                                <div class="text-danger small">
+                                    {{ form.input_error.role_id }}
+                                </div>
+                                {% endif %}
+
+                                {% else %}
+
+                                <!-- Other users can only view Role -->
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        value="{{ request.session.user.role_name }}"
+                                        readonly
+                                >
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Buttons -->
+
+                            {% if form.id > 0 %}
+
+                            <div class="col-12 mt-4">
+
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+
+                                    <button
+                                            type="submit"
+                                            name="operation"
+                                            value="update profile"
+                                            class="btn btn-primary px-4">
+
+                                        Update Profile
+
+                                    </button>
+
+
+                                    <a
+                                            href="/ors/ChangePassword/"
+                                            class="btn btn-success px-4">
+
+                                        Change Password
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Card Footer -->
+
+                <div class="card-footer text-center bg-light">
+
+                    <small class="text-muted">
+                        ORS - Online Result System
+                    </small>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% include "./Footer.html" %}
+
+</body>
+</html>

@@ -36,8 +36,8 @@ class Migration(migrations.Migration):
                 ('dob', models.DateField(max_length=20)),
                 ('mobile_number', models.CharField(max_length=20)),
                 ('email', models.EmailField(max_length=254)),
-                ('collage_id', models.IntegerField()),
-                ('collage_name', models.CharField(max_length=50)),
+                ('college_id', models.IntegerField()),
+                ('college_name', models.CharField(max_length=50)),
             ],
             options={
                 'db_table': 'sos_student',

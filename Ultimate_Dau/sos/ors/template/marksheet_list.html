@@ -92,6 +92,14 @@
 
                         <td class="text-nowrap">
 
+                            {% if request.session.user.role_name == 'student' %}
+
+                            <span class="text-muted">
+                                                View Only
+                                            </span>
+
+                            {% else %}
+
                             <a href="/ors/Marksheet/edit/{{ l.id }}/"
                                class="btn btn-sm btn-outline-primary">
                                 Edit
@@ -99,13 +107,16 @@
 
                             <a href="/ors/MarksheetList/delete/{{ l.id }}/"
                                class="btn btn-sm btn-outline-danger"
-                               onclick="return confirm('Are you sure you want to delete this marksheet?');">
+                               onclick="return confirm('Are you sure you want to delete this subject?');">
                                 Delete
                             </a>
+
+                            {% endif %}
 
                         </td>
 
                     </tr>
+
                     {% endfor %}
 
                     </tbody>

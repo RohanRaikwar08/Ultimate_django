@@ -5,14 +5,14 @@ class FrontCtlMiddleware:
     # URLs open to everyone, even without login
     PUBLIC_PATHS = [
         '/', '/ors/Registration/', '/ors/Login/',
-        '/ors/Welcome/', '/ors/logout/', '/ors/ForgotPassword/',
+        '/ors/Welcome/', '/ors/logout/', '/ors/ForgetPassword/',
     ]
 
     # URL prefixes a Student is allowed to open (add more here)
     STUDENT_ALLOWED = (
         '/ors/Welcome/',
         '/ors/MarksheetList/',
-        '/ors/CollageList/',
+        '/ors/collegeList/',
         '/ors/SubjectList/',
         '/ors/CourseList/',
         '/ors/MyProfile/',
@@ -21,9 +21,9 @@ class FrontCtlMiddleware:
     )
 
     FACULTY_ALLOWED = (
-        '/ors/Welcome/', '/ors/Marksheet/', '/ors/Collage/', '/ors/Subject/', '/ors/Course/', '/ors/Student/',
+        '/ors/Welcome/', '/ors/Marksheet/', '/ors/college/', '/ors/Subject/', '/ors/Course/', '/ors/Student/',
         '/ors/MarksheetList/',
-        '/ors/CollageList/',
+        '/ors/collegeList/',
         '/ors/SubjectList/',
         '/ors/CourseList/',
         '/ors/StudentList/',

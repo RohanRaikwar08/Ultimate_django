@@ -7,8 +7,8 @@ from .ctl.user_ctl import UserCtl
 from .ctl.userlist_ctl import UserListCtl
 from .ctl.role_ctl import RoleCtl
 from .ctl.role_list_ctl import RoleListCtl
-from .ctl.collage_ctl import CollageCtl
-from .ctl.collage_list_ctl import CollageListCtl
+from .ctl.college_ctl import CollegeCtl
+from .ctl.college_list_ctl import CollegeListCtl
 from .ctl.course_ctl import CourseCtl
 from .ctl.course_list_ctl import CourseListCtl
 from .ctl.subject_list_ctl import SubjectListCtl

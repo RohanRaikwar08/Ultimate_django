@@ -19,49 +19,67 @@
         body {
             margin: 0;
             font-family: 'Segoe UI', sans-serif;
-            background-color: #f5f7fb;
+            background: #f4f7fc;
         }
 
         /* Main Navbar */
         .main-navbar {
-            background: linear-gradient(135deg, #0d47a1, #1976d2);
-            padding: 12px 0;
-            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.18);
+            background: linear-gradient(120deg, #102b63, #1565c0, #1976d2);
+            padding: 10px 0;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.13);
         }
 
         /* Brand */
         .navbar-brand {
             font-size: 23px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: #ffffff !important;
+            font-weight: 750;
+            color: #fff !important;
+            letter-spacing: 0.6px;
+            display: flex;
+            align-items: center;
         }
 
         .brand-icon {
+            width: 42px;
+            height: 42px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            margin-right: 8px;
+            background: rgba(255,255,255,0.17);
+            border: 1px solid rgba(255,255,255,0.2);
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.18);
+            margin-right: 10px;
+            font-size: 23px;
+        }
+
+        .brand-text small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 400;
+            opacity: 0.8;
         }
 
         /* Navbar Links */
         .main-navbar .nav-link {
-            color: #eaf2ff;
-            font-size: 14px;
-            font-weight: 500;
-            padding: 10px 13px !important;
+            color: #eaf2ff !important;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 10px 11px !important;
+            margin: 0 2px;
             border-radius: 8px;
-            transition: 0.3s;
+            transition: all 0.25s ease;
         }
 
         .main-navbar .nav-link:hover,
-        .main-navbar .nav-link:focus {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.16);
+        .main-navbar .nav-link:focus,
+        .main-navbar .nav-link.show {
+            color: #fff !important;
+            background: rgba(255,255,255,0.16);
+        }
+
+        .main-navbar .nav-link i {
+            font-size: 15px;
         }
 
         /* Dropdown */
@@ -69,64 +87,120 @@
             border: none;
             border-radius: 12px;
             padding: 8px;
-            min-width: 200px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            min-width: 215px;
+            margin-top: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: dropdownShow 0.2s ease;
+        }
+
+        @keyframes dropdownShow {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .main-navbar .dropdown-item {
             padding: 10px 12px;
-            border-radius: 7px;
-            font-size: 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #344054;
+            transition: 0.2s;
+        }
+
+        .main-navbar .dropdown-item i {
+            color: #1565c0;
         }
 
         .main-navbar .dropdown-item:hover {
-            background-color: #eaf2ff;
+            background: #edf4ff;
             color: #0d47a1;
+            padding-left: 16px;
         }
 
-        /* User Name */
+        .main-navbar .dropdown-divider {
+            margin: 6px 0;
+        }
+
+        /* User Badge */
         .user-badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             color: white;
-            font-size: 14px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 7px 13px;
+            border-radius: 30px;
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        .user-badge .user-icon {
+            font-size: 23px;
+        }
+
+        .user-info {
+            line-height: 1.3;
+        }
+
+        .user-info span {
+            display: block;
+            font-size: 13px;
             font-weight: 600;
-            background: rgba(255, 255, 255, 0.14);
-            padding: 9px 13px;
-            border-radius: 25px;
-            margin-right: 12px;
+        }
+
+        .user-info small {
+            font-size: 10px;
+            opacity: 0.85;
+            text-transform: capitalize;
         }
 
         /* Logout */
-        .logout-link {
-            color: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 8px !important;
-            text-align: center;
+        .logout-item {
+            color: #dc3545 !important;
         }
 
-        .logout-link:hover {
-            background: #ffffff !important;
-            color: #0d47a1 !important;
+        .logout-item:hover {
+            background: #fff0f0 !important;
+        }
+
+        .logout-item i {
+            color: #dc3545 !important;
         }
 
         /* Mobile */
         @media (max-width: 991.98px) {
             .main-navbar .navbar-collapse {
-                padding-top: 15px;
+                padding: 15px 5px 5px;
+                margin-top: 10px;
+                border-top: 1px solid rgba(255,255,255,0.18);
             }
 
             .main-navbar .nav-link {
-                padding: 10px 12px !important;
+                padding: 11px 12px !important;
+                margin: 2px 0;
+            }
+
+            .main-navbar .dropdown-menu {
+                margin-top: 3px;
+                margin-bottom: 8px;
+                box-shadow: none;
+                background: #fff;
             }
 
             .user-badge {
                 margin: 8px 0 12px;
+                width: fit-content;
             }
 
-            .main-navbar .dropdown-menu {
-                background: rgba(255, 255, 255, 0.98);
+            .main-navbar .dropdown-menu .dropdown-item {
+                padding: 11px 14px;
             }
         }
     </style>
@@ -137,15 +211,16 @@
 <nav class="navbar navbar-expand-lg main-navbar navbar-dark">
     <div class="container-fluid px-lg-4">
 
-        <!-- Logo / Brand -->
-        <a class="navbar-brand d-flex align-items-center"
-           href="/ors/Welcome/">
-
+        <!-- Brand -->
+        <a class="navbar-brand" href="/ors/Welcome/">
             <span class="brand-icon">
                 <i class="bi bi-mortarboard-fill"></i>
             </span>
 
-            <span>PROJECT-20<small class="fw-normal"></small></span>
+            <span class="brand-text">
+                PROJECT-20
+                <small>ONLINE RESULT SYSTEM</small>
+            </span>
         </a>
 
         <!-- Mobile Toggle -->
@@ -165,143 +240,132 @@
 
             {% if request.session.first_name == None %}
 
-                <!-- Guest Menu -->
-                <ul class="navbar-nav ms-auto align-items-lg-center">
+            <!-- Guest Menu -->
+            <ul class="navbar-nav ms-auto align-items-lg-center">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/ors/Welcome/">
-                            <i class="bi bi-house-door me-1"></i> Home
-                        </a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/ors/Welcome/">
+                        <i class="bi bi-house-door me-1"></i> Home
+                    </a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/ors/Login/">
-                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
-                        </a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/ors/Login/">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                    </a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/ors/Registration/">
-                            <i class="bi bi-person-plus me-1"></i> Registration
-                        </a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/ors/Registration/">
+                        <i class="bi bi-person-plus me-1"></i> Registration
+                    </a>
+                </li>
 
-                </ul>
+            </ul>
 
+            {% else %}
 
-{% else %}
+            <!-- Logged In User -->
+            <div class="user-badge">
+                <i class="bi bi-person-circle user-icon"></i>
 
-    <!-- Logged-in User -->
-    <div class="user-badge">
-        <i class="bi bi-person-circle fs-5"></i>
-        <span>Hi, {{ request.session.first_name }}
-                  ({{ request.session.user.role_name }})
-        </span>
-    </div>
+                <div class="user-info">
+                    <span>Hi, {{ request.session.first_name }}</span>
+                    <small>{{ request.session.user.role_name }}</small>
+                </div>
+            </div>
 
-    <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+            <ul class="navbar-nav ms-lg-auto align-items-lg-center">
 
-        {% if request.session.user.role_name == "admin" %}
+                {% if request.session.user.role_name == "admin" %}
 
-            <!-- User Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle"
-                   href="#" id="userDropdown"
-                   role="button" data-bs-toggle="dropdown"
-                   aria-expanded="false">
-                    <i class="bi bi-people me-1"></i> Users
-                </a>
+                <!-- Users -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="userDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-people me-1"></i> Users
+                    </a>
 
-                <ul class="dropdown-menu" aria-labelledby="userDropdown">
-                    <li>
-                        <a class="dropdown-item" href="/ors/User/">
-                            <i class="bi bi-person-plus me-2"></i>Add User
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="/ors/UserList/">
-                            <i class="bi bi-list-ul me-2"></i>User List
-                        </a>
-                    </li>
-                </ul>
-            </li>
-
-            <!-- Role Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle"
-                   href="#" id="roleDropdown"
-                   role="button" data-bs-toggle="dropdown"
-                   aria-expanded="false">
-                    <i class="bi bi-shield-check me-1"></i> Roles
-                </a>
-
-                <ul class="dropdown-menu" aria-labelledby="roleDropdown">
-                    <li>
-                        <a class="dropdown-item" href="/ors/Role/">
-                            <i class="bi bi-plus-circle me-2"></i>Add Role
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="/ors/RoleList/">
-                            <i class="bi bi-list-ul me-2"></i>Role List
-                        </a>
-                    </li>
-                </ul>
-            </li>
-
-        {% endif %}
-
-
-        {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Collage" or request.session.user.role_name == "Faculty" or request.session.user.role_name == "student" %}
-
-            <!-- Academic Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle"
-                   href="#" id="academicDropdown"
-                   role="button" data-bs-toggle="dropdown"
-                   aria-expanded="false">
-
-                    <i class="bi bi-building me-1"></i> Academics
-                </a>
-
-                <ul class="dropdown-menu" aria-labelledby="academicDropdown">
-
-                    {% if request.session.user.role_name == "admin" %}
-
+                    <ul class="dropdown-menu" aria-labelledby="userDropdown">
                         <li>
-                            <a class="dropdown-item" href="/ors/Collage/">
-                                <i class="bi bi-plus-circle me-2"></i>Add Collage
+                            <a class="dropdown-item" href="/ors/User/">
+                                <i class="bi bi-person-plus me-2"></i>Add User
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item" href="/ors/CollageList/">
-                                <i class="bi bi-list-ul me-2"></i>Collage List
+                            <a class="dropdown-item" href="/ors/UserList/">
+                                <i class="bi bi-list-ul me-2"></i>User List
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Roles -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="roleDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-shield-check me-1"></i> Roles
+                    </a>
+
+                    <ul class="dropdown-menu" aria-labelledby="roleDropdown">
+                        <li>
+                            <a class="dropdown-item" href="/ors/Role/">
+                                <i class="bi bi-plus-circle me-2"></i>Add Role
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/ors/RoleList/">
+                                <i class="bi bi-list-ul me-2"></i>Role List
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                {% endif %}
+
+                <!-- Academics -->
+                {% if request.session.user.role_name == "admin" or request.session.user.role_name == "college" or request.session.user.role_name == "Faculty" or request.session.user.role_name == "student" %}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="academicDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-building me-1"></i> Academics
+                    </a>
+
+                    <ul class="dropdown-menu" aria-labelledby="academicDropdown">
+
+                        {% if request.session.user.role_name == "admin" %}
+                        <li>
+                            <a class="dropdown-item" href="/ors/college/">
+                                <i class="bi bi-plus-circle me-2"></i>Add College
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/ors/collegeList/">
+                                <i class="bi bi-list-ul me-2"></i>College List
                             </a>
                         </li>
                         <li><hr class="dropdown-divider"></li>
 
-                    {% elif request.session.user.role_name == "student" %}
-
+                        {% elif request.session.user.role_name == "student" %}
                         <li>
-                            <a class="dropdown-item" href="/ors/CollageList/">
-                                <i class="bi bi-list-ul me-2"></i>Collage List
+                            <a class="dropdown-item" href="/ors/collegeList/">
+                                <i class="bi bi-list-ul me-2"></i>College List
                             </a>
                         </li>
                         <li><hr class="dropdown-divider"></li>
+                        {% endif %}
 
-                    {% endif %}
-
-                    {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Collage" or request.session.user.role_name == "Faculty" %}
-
+                        {% if request.session.user.role_name == "admin" or request.session.user.role_name == "college" or request.session.user.role_name == "Faculty" %}
                         <li>
                             <a class="dropdown-item" href="/ors/Course/">
                                 <i class="bi bi-plus-circle me-2"></i>Add Course
                             </a>
                         </li>
-
-                    {% endif %}
-
-                    {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Collage" or request.session.user.role_name == "Faculty" or request.session.user.role_name == "student" %}
+                        {% endif %}
 
                         <li>
                             <a class="dropdown-item" href="/ors/CourseList/">
@@ -309,173 +373,182 @@
                             </a>
                         </li>
 
-                    {% endif %}
+                        <li><hr class="dropdown-divider"></li>
 
-                    <li><hr class="dropdown-divider"></li>
-
-                    {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Collage" or request.session.user.role_name == "Faculty" %}
-
+                        {% if request.session.user.role_name == "admin" or request.session.user.role_name == "college" or request.session.user.role_name == "Faculty" %}
                         <li>
                             <a class="dropdown-item" href="/ors/Subject/">
                                 <i class="bi bi-plus-circle me-2"></i>Add Subject
                             </a>
                         </li>
+                        {% endif %}
 
-                    {% endif %}
+                        <li>
+                            <a class="dropdown-item" href="/ors/SubjectList/">
+                                <i class="bi bi-list-ul me-2"></i>Subject List
+                            </a>
+                        </li>
 
-                    <li>
-                        <a class="dropdown-item" href="/ors/SubjectList/">
-                            <i class="bi bi-list-ul me-2"></i>Subject List
-                        </a>
-                    </li>
+                    </ul>
+                </li>
 
-                </ul>
-            </li>
+                {% endif %}
 
-        {% endif %}
+                <!-- Faculty -->
+                {% if request.session.user.role_name == "admin" or request.session.user.role_name == "college" %}
 
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="facultyDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-workspace me-1"></i> Faculty
+                    </a>
 
-        {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Collage" %}
+                    <ul class="dropdown-menu" aria-labelledby="facultyDropdown">
+                        <li>
+                            <a class="dropdown-item" href="/ors/Faculty/">
+                                <i class="bi bi-person-plus me-2"></i>Add Faculty
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/ors/FacultyList/">
+                                <i class="bi bi-list-ul me-2"></i>Faculty List
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
-            <!-- Faculty Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle"
-                   href="#" id="facultyDropdown"
-                   role="button" data-bs-toggle="dropdown"
-                   aria-expanded="false">
+                {% endif %}
 
-                    <i class="bi bi-person-workspace me-1"></i> Faculty
-                </a>
+                <!-- Students -->
+                {% if request.session.user.role_name == "admin" or request.session.user.role_name == "college" or request.session.user.role_name == "Faculty" %}
 
-                <ul class="dropdown-menu" aria-labelledby="facultyDropdown">
-                    <li>
-                        <a class="dropdown-item" href="/ors/Faculty/">
-                            <i class="bi bi-person-plus me-2"></i>Add Faculty
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="/ors/FacultyList/">
-                            <i class="bi bi-list-ul me-2"></i>Faculty List
-                        </a>
-                    </li>
-                </ul>
-            </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="studentDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-mortarboard me-1"></i> Students
+                    </a>
 
-        {% endif %}
+                    <ul class="dropdown-menu" aria-labelledby="studentDropdown">
+                        <li>
+                            <a class="dropdown-item" href="/ors/student/">
+                                <i class="bi bi-person-plus me-2"></i>Add Student
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/ors/studentList/">
+                                <i class="bi bi-list-ul me-2"></i>Student List
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
+                {% endif %}
 
-        {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Collage" or request.session.user.role_name == "Faculty" %}
+                <!-- Marksheets -->
+                {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Faculty" %}
 
-            <!-- Students Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle"
-                   href="#" id="studentDropdown"
-                   role="button" data-bs-toggle="dropdown"
-                   aria-expanded="false">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="marksheetDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-file-earmark-text me-1"></i> Marksheets
+                    </a>
 
-                    <i class="bi bi-mortarboard me-1"></i> students
-                </a>
+                    <ul class="dropdown-menu" aria-labelledby="marksheetDropdown">
+                        <li>
+                            <a class="dropdown-item" href="/ors/Marksheet/">
+                                <i class="bi bi-plus-circle me-2"></i>Add Marksheet
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/ors/MarksheetList/">
+                                <i class="bi bi-list-ul me-2"></i>Marksheet List
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
-                <ul class="dropdown-menu" aria-labelledby="studentDropdown">
-                    <li>
-                        <a class="dropdown-item" href="/ors/student/">
-                            <i class="bi bi-person-plus me-2"></i>Add student
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="/ors/studentList/">
-                            <i class="bi bi-list-ul me-2"></i>student List
-                        </a>
-                    </li>
-                </ul>
-            </li>
+                {% elif request.session.user.role_name == "student" %}
 
-        {% endif %}
-
-
-        {% if request.session.user.role_name == "admin" or request.session.user.role_name == "Faculty" %}
-
-            <!-- Marksheet Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle"
-                   href="#" id="marksheetDropdown"
-                   role="button" data-bs-toggle="dropdown"
-                   aria-expanded="false">
-
-                    <i class="bi bi-file-earmark-text me-1"></i> Marksheets
-                </a>
-
-                <ul class="dropdown-menu" aria-labelledby="marksheetDropdown">
-                    <li>
-                        <a class="dropdown-item" href="/ors/Marksheet/">
-                            <i class="bi bi-plus-circle me-2"></i>Add Marksheet
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="/ors/MarksheetList/">
-                            <i class="bi bi-list-ul me-2"></i>Marksheet List
-                        </a>
-                    </li>
-                </ul>
-            </li>
-
-        {% elif request.session.user.role_name == "student" %}
-
-            <!-- student Marksheet List -->
-            <li class="nav-item">
-                <a class="nav-link" href="/ors/MarksheetList/">
-                    <i class="bi bi-file-earmark-text me-1"></i> Marksheets
-                </a>
-            </li>
-
-        {% endif %}
-
-
-        <!-- Account Dropdown (All Logged-in Users) -->
-        <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle"
-               href="#" id="accountDropdown"
-               role="button" data-bs-toggle="dropdown"
-               aria-expanded="false">
-
-                <i class="bi bi-gear me-1"></i> Account
-            </a>
-
-            <ul class="dropdown-menu dropdown-menu-end"
-                aria-labelledby="accountDropdown">
-
-                <li>
-                    <a class="dropdown-item" href="/ors/ChangePassword/">
-                        <i class="bi bi-key me-2"></i>Change Password
+                <li class="nav-item">
+                    <a class="nav-link" href="/ors/MarksheetList/">
+                        <i class="bi bi-file-earmark-text me-1"></i> Marksheets
                     </a>
                 </li>
 
-                <li>
-                    <a class="dropdown-item" href="/ors/MyProfile/">
-                        <i class="bi bi-person me-2"></i>My Profile
+                {% endif %}
+
+                <!-- Use Case -->
+                {% if request.session.user.role_name == "admin" %}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="useCaseDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap me-1"></i> Use Case
                     </a>
+
+                    <ul class="dropdown-menu" aria-labelledby="useCaseDropdown">
+                        <li>
+                            <a class="dropdown-item" href="/ors/Online_Shopping/">
+                                <i class="bi bi-plus-circle me-2"></i>Add Online Shopping
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/ors/Online_ShoppingList/">
+                                <i class="bi bi-list-ul me-2"></i>Online Shopping List
+                            </a>
+                        </li>
+                    </ul>
                 </li>
 
-                <li><hr class="dropdown-divider"></li>
+                {% endif %}
 
-                <li>
-                    <a class="dropdown-item text-danger" href="/ors/logout/">
-                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                <!-- Account -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       id="accountDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-gear me-1"></i> Account
                     </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end"
+                        aria-labelledby="accountDropdown">
+
+                        <li>
+                            <a class="dropdown-item" href="/ors/ChangePassword/">
+                                <i class="bi bi-key me-2"></i>Change Password
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/ors/MyProfile/">
+                                <i class="bi bi-person me-2"></i>My Profile
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <a class="dropdown-item logout-item" href="/ors/logout/">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+
+                    </ul>
                 </li>
+
             </ul>
-        </li>
 
-    </ul>
-
-{% endif %}
-
+            {% endif %}
 
         </div>
     </div>
 </nav>
 
-<!-- Bootstrap 5 JavaScript Bundle -->
+<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

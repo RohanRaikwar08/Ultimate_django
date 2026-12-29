@@ -53,7 +53,7 @@ class Role(DropdownItem, models.Model):
         db_table = "sos_role"
 
 
-class Collage(models.Model):
+class College(models.Model):
     name = models.CharField(max_length=50)
     address = models.CharField(max_length=50)
     state = models.CharField(max_length=50)
@@ -126,14 +126,16 @@ class Faculty(DropdownItem, models.Model):
         db_table = 'sos_Faculty'
 
 
+
 class Student(DropdownItem, models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     dob = models.DateField(max_length=20)
     mobile_number = models.CharField(max_length=20)
     email = models.EmailField()
-    collage_id = models.IntegerField()
-    collage_name = models.CharField(max_length=50)
+
+    college_id = models.IntegerField(db_column='collage_id')
+    college_name = models.CharField(max_length=50, db_column='collage_name')
 
     def get_key(self):
         return self.id
@@ -143,6 +145,7 @@ class Student(DropdownItem, models.Model):
 
     class Meta:
         db_table = 'sos_student'
+
 
 
 class Marksheet(DropdownItem, models.Model):

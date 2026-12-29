@@ -1,10 +1,10 @@
 from django.shortcuts import render, redirect
 
 from .base_ctl import BaseCtl
-from ..models import Faculty, Collage, Subject
+from ..models import Faculty, College, Subject
 from ..service.subject_service import SubjectService
 from ..service.course_service import CourseService
-from ..service.collage_service import CollageService
+from ..service.college_service import collegeService
 from ..service.faculty_service import FacultyService
 from ..utility.data_validator import DataValidator
 from ..utility.html_utility import HtmlUtility
@@ -16,11 +16,11 @@ class FacultyCtl(BaseCtl):
         gender_list = ["Male", "Female"]
         subject_list = SubjectService().search({})
         course_list = CourseService().search({})
-        collage_list = CollageService().search({})
+        college_list = collegeService().search({})
 
         self.form['preload_list'] = subject_list
         self.form['preload_list'] = course_list
-        self.form['preload_list'] = collage_list
+        self.form['preload_list'] = college_list
 
         self.preload_data["gender_select"] = HtmlUtility.get_list_from_list(
             "gender",
@@ -40,10 +40,10 @@ class FacultyCtl(BaseCtl):
             course_list
         )
 
-        self.preload_data["collage_select"] = HtmlUtility.get_list_from_beans(
-            "collageId",
-            self.form.get("collage_id"),
-            collage_list
+        self.preload_data["college_select"] = HtmlUtility.get_list_from_beans(
+            "collegeId",
+            self.form.get("college_id"),
+            college_list
         )
 
         return self.preload_data
@@ -58,7 +58,7 @@ class FacultyCtl(BaseCtl):
         self.form['address'] = request.POST.get('address')
         self.form['gender'] = request.POST.get('gender')
         self.form['course_id'] = int(request.POST.get('courseId', 0))
-        self.form['collage_id'] = int(request.POST.get('collageId', 0))
+        self.form['college_id'] = int(request.POST.get('collegeId', 0))
         self.form['subject_id'] = int(request.POST.get('subjectId', 0))
 
     def form_to_model(self, obj):
@@ -72,8 +72,8 @@ class FacultyCtl(BaseCtl):
         obj.gender = self.form['gender']
         obj.course_id = int(self.form['course_id'])
         obj.course_name = CourseService().get(self.form['course_id']).name
-        obj.college_id = int(self.form['collage_id'])
-        obj.college_name = CollageService().get(self.form['collage_id']).name
+        obj.college_id = int(self.form['college_id'])
+        obj.college_name = collegeService().get(self.form['college_id']).name
         obj.subject_id = int(self.form['subject_id'])
         obj.subject_name = SubjectService().get(self.form['subject_id']).name
         return obj
@@ -89,8 +89,8 @@ class FacultyCtl(BaseCtl):
         self.form['gender'] = obj.gender
         self.form['course_id'] = obj.course_id
         self.form['course_name'] = obj.course_name
-        self.form['collage_id'] = obj.college_id
-        self.form['collage_name'] = obj.college_name
+        self.form['college_id'] = obj.college_id
+        self.form['college_name'] = obj.college_name
         self.form['subject_id'] = obj.subject_id
         self.form['subject_name'] = obj.subject_name
 
@@ -148,8 +148,8 @@ class FacultyCtl(BaseCtl):
             input_error['course_id'] = 'Course is required'
             input_error['error'] = True
 
-        if (DataValidator.is_null(self.form.get('collage_id')) or request.POST.get("collageId") == "0"):
-            input_error['collage_id'] = 'Collage is required'
+        if (DataValidator.is_null(self.form.get('college_id')) or request.POST.get("collegeId") == "0"):
+            input_error['college_id'] = 'college is required'
             input_error['error'] = True
 
         return input_error['error']
