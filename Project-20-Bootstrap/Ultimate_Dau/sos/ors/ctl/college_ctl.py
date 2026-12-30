@@ -67,8 +67,8 @@ class CollegeCtl(BaseCtl):
     def submit(self, request, params={}):
 
         try:
-            college_obj = self.form_to_model(College())
-            self.get_service().save(college_obj)
+            college = self.form_to_model(College())
+            self.get_service().save(college)
             if self.form['id'] > 0:
                 self.form['message'] = 'college Updated Successfully...!!!'
                 self.form['error'] = False

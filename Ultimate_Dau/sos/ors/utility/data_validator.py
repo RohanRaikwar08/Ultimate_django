@@ -20,7 +20,7 @@ class DataValidator:
 
     @staticmethod
     def is_alphabet(val):
-        if re.match("^[a-zA-z\s]+$", val) and not any(char.isspace() for char in val):
+        if val is not None and re.fullmatch(r"[A-Za-z ]+", str(val).strip()):
             return True
         else:
             return False
@@ -60,7 +60,7 @@ class DataValidator:
 
     @staticmethod
     def is_roll(val):
-        if val is not None and re.fullmatch(r"(?=.*[A-Z])(?=.*\d)[A-Za-z0-9]+", str(val)):
+        if val is not None and re.fullmatch(r"\d+", str(val).strip()):
             return True
         else:
             return False
